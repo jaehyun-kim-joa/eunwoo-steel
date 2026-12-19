@@ -28,7 +28,7 @@
   .logo-mark{font-weight:800;font-size:22px;letter-spacing:-.5px;line-height:1}
   .logo-mark .e{color:var(--navy)} .logo-mark .w{color:var(--red)}
   .logo-img{height:46px;width:auto;display:block}
-  .wordmark-img{height:24px;width:auto;display:block}
+  .wordmark-img{height:24px;width:auto;display:block;box-sizing:content-box;border-left:1px solid var(--line);padding:11px 0 11px 10px}
   .f-logo{display:inline-block;background:#fff;border-radius:6px;padding:6px 10px}
   .f-logo img{height:40px;display:block}
   .logo-name{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
@@ -134,7 +134,7 @@
     nav.open{display:block}
     nav ul{flex-direction:column;gap:0}
     nav li a{display:block;padding:14px 20px;border-top:1px solid var(--line)}
-    .wordmark-img{height:18px}
+    .wordmark-img{height:18px;padding:8px 0 8px 8px}
     .burger{display:block} .hd-call,.logo-name{display:none}
     .hero .wrap{padding:76px 20px 70px}
     .hero h1{font-size:32px} .hero p{font-size:16px}
@@ -159,8 +159,8 @@
 <header>
   <div class="wrap hd">
     <a href="#top" class="logo">
-      <img src="wordmark.png" alt="EunWoo" class="wordmark-img">
       <img src="logo.png" alt="은우스틸 로고" class="logo-img">
+      <img src="wordmark.png" alt="EunWoo" class="wordmark-img">
       <span class="logo-name">(주)은우스틸</span>
     </a>
     <nav id="nav">
