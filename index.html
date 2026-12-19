@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>(주)은우스틸 | EunWoo Steel Co., Ltd.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --navy:#24237a; --navy-d:#16154f; --red:#d0263a;
+    --steel:#e9ecf1; --steel-2:#cfd5de; --ink:#1b1e24; --muted:#5d6572; --line:#dde2ea;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* 예시 표기 (확정 정보와 구분) */
+  .ex{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #f1d08a;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+  .notice{background:#fff8e6;border-bottom:1px solid #f1d08a;color:#6b4a00;font-size:13px;padding:8px 0;text-align:center}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-mark{font-weight:800;font-size:22px;letter-spacing:-.5px;line-height:1}
+  .logo-mark .e{color:var(--navy)} .logo-mark .w{color:var(--red)}
+  .logo-name{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{font-weight:600;font-size:15px;color:#333}
+  nav a:hover{color:var(--navy)}
+  .hd-call{background:var(--navy);color:#fff;padding:9px 16px;border-radius:6px;font-weight:700;font-size:14px}
+  .burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;overflow:hidden;
+    background:
+      linear-gradient(115deg,rgba(22,21,79,.94) 0%,rgba(36,35,122,.85) 55%,rgba(36,35,122,.55) 100%),
+      repeating-linear-gradient(90deg,#8d97a7 0 2px,#a9b2bf 2px 9px,#7c8697 9px 11px,#b8c0cb 11px 22px);
+  }
+  .hero .wrap{padding:110px 20px 100px}
+  .hero small{display:inline-block;font-size:13px;letter-spacing:3px;color:#c9cdf5;margin-bottom:16px}
+  .hero h1{font-size:46px;line-height:1.25;font-weight:800;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;color:#ff8a97}
+  .hero p{margin-top:18px;font-size:18px;color:#dfe2f7;max-width:560px}
+  .hero-btns{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;font-size:15px}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-line{border:1px solid rgba(255,255,255,.6);color:#fff}
+
+  /* Quick bar */
+  .quick{background:var(--steel);border-bottom:1px solid var(--line)}
+  .quick .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .quick a{display:flex;align-items:center;gap:12px;padding:20px 10px;border-right:1px solid var(--steel-2)}
+  .quick a:last-child{border-right:0}
+  .qi{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+  .quick b{display:block;font-size:16px} .quick span{font-size:13px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:90px 0}
+  .sec-tag{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--red)}
+  .sec-title{font-size:32px;font-weight:800;letter-spacing:-.5px;margin:6px 0 14px}
+  .sec-desc{color:var(--muted);max-width:640px}
+  .alt{background:#f6f7fa}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;margin-top:40px}
+  .ceo{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);padding:30px;border-radius:8px}
+  .ceo p{color:#333;margin-bottom:12px}
+  .ceo .sign{margin-top:18px;text-align:right;font-weight:700}
+  .ceo .sign span{font-weight:400;color:var(--muted);margin-right:8px}
+  .values{display:grid;gap:14px}
+  .val{display:flex;gap:16px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:8px}
+  .val .n{font-size:26px;font-weight:800;color:var(--navy);line-height:1;min-width:38px}
+  .val h4{font-size:17px} .val p{font-size:14px;color:var(--muted)}
+
+  /* Products */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .prod{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:.2s}
+  .prod:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(20,25,60,.1)}
+  .prod .img{height:130px;background:linear-gradient(135deg,#c7ced8,#eef1f5 45%,#aeb7c4);position:relative}
+  .prod .img::after{content:attr(data-k);position:absolute;right:12px;bottom:8px;font-size:34px;font-weight:800;color:rgba(36,35,122,.18)}
+  .prod .body{padding:16px 18px 20px}
+  .prod h4{font-size:17px;margin-bottom:4px}
+  .prod p{font-size:13.5px;color:var(--muted)}
+
+  /* Process */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .svc div{background:#fff;border-radius:10px;padding:28px;border-top:3px solid var(--navy)}
+  .svc h4{font-size:18px;margin-bottom:8px}
+  .svc p{font-size:14px;color:var(--muted)}
+  .flow{display:flex;justify-content:space-between;margin-top:46px;counter-reset:s;gap:8px}
+  .flow div{flex:1;text-align:center;position:relative}
+  .flow div::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+  .flow div:not(:last-child)::after{content:"";position:absolute;top:28px;left:calc(50% + 34px);right:calc(-50% + 34px);height:2px;background:var(--steel-2)}
+  .flow b{display:block;font-size:15px} .flow span{font-size:13px;color:var(--muted)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  form{display:grid;gap:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:15px;background:#fff}
+  textarea{min-height:130px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:transparent}
+  .agree{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .agree input{width:auto}
+  form button{background:var(--navy);color:#fff;border:0;padding:15px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer}
+  .info-card{background:var(--navy-d);color:#fff;border-radius:10px;padding:32px}
+  .info-card h4{font-size:20px;margin-bottom:18px}
+  .info-card dl{display:grid;grid-template-columns:72px 1fr;row-gap:12px;font-size:15px}
+  .info-card dt{color:#a9adda}
+  .info-card a{text-decoration:underline;text-underline-offset:3px}
+  .map{margin-top:18px;height:180px;border-radius:8px;background:
+       linear-gradient(0deg,rgba(255,255,255,.04),rgba(255,255,255,.04)),
+       repeating-linear-gradient(45deg,#2b2a74 0 14px,#262567 14px 28px);
+       display:grid;place-items:center;text-align:center;font-size:14px;color:#c9cdf5}
+  .map a{display:inline-block;margin-top:8px;background:#03c75a;color:#fff;text-decoration:none;padding:8px 14px;border-radius:5px;font-weight:700}
+
+  footer{background:#111318;color:#9aa1ad;font-size:13.5px;padding:40px 0}
+  footer .logo-mark .e{color:#fff}
+  footer .f-info{margin-top:14px;line-height:1.9}
+  footer .f-info span{margin-right:14px;white-space:nowrap}
+
+  .fab{display:none;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--red);color:#fff;width:58px;height:58px;border-radius:50%;place-items:center;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+  @media (max-width:900px){
+    nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0}
+    nav li a{display:block;padding:14px 20px;border-top:1px solid var(--line)}
+    .burger{display:block} .hd-call,.logo-name{display:none}
+    .hero .wrap{padding:76px 20px 70px}
+    .hero h1{font-size:32px} .hero p{font-size:16px}
+    .quick .wrap{grid-template-columns:1fr}
+    .quick a{border-right:0;border-bottom:1px solid var(--steel-2)}
+    section{padding:64px 0} .sec-title{font-size:26px}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
+    .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .svc{grid-template-columns:1fr}
+    .flow{flex-wrap:wrap;row-gap:24px}
+    .flow div{flex:0 0 33%} .flow div::after{display:none}
+    .row2{grid-template-columns:1fr}
+    .fab{display:grid}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice">시안 안내 — <span class="ex">예시</span> 표시 항목은 명함에 없는 가안 문구입니다. 대표님 확인 후 교체가 필요합니다.</div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><span class="e">Eun</span><span class="w">Woo</span></span>
+      <span class="logo-name">(주)은우스틸</span>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">회사소개</a></li>
+        <li><a href="#products">취급품목</a></li>
+        <li><a href="#service">가공·공급</a></li>
+        <li><a href="#contact">견적문의</a></li>
+        <li><a href="#location">오시는 길</a></li>
+      </ul>
+    </nav>
+    <a href="tel:053-383-6500" class="hd-call">☎ 053-383-6500</a>
+    <button class="burger" aria-label="메뉴" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <small>EUNWOO STEEL CO., LTD.</small>
+    <h1>신뢰로 공급하는 철강,<br><em>은우스틸</em>이 함께합니다</h1>
+    <p>대구 유통단지 철강 유통 전문기업 — 필요한 규격을, 필요한 때에.<span class="ex">예시</span></p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-red">견적 문의하기</a>
+      <a href="#products" class="btn btn-line">취급품목 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK -->
+<div class="quick">
+  <div class="wrap">
+    <a href="tel:053-383-6500"><div class="qi">☎</div><div><b>053-383-6500</b><span>대표전화</span></div></a>
+    <a href="#contact"><div class="qi">✉</div><div><b>ewsteel27@naver.com</b><span>견적·재고 문의</span></div></a>
+    <a href="#location"><div class="qi">⌖</div><div><b>대구 북구 유통단지로 25</b><span>5동 317호</span></div></a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-tag">ABOUT US</div>
+    <h2 class="sec-title">회사소개</h2>
+    <p class="sec-desc">고객의 현장에 맞는 철강재를 정확하고 빠르게 공급합니다.<span class="ex">예시</span></p>
+    <div class="about-grid">
+      <div class="ceo">
+        <p>안녕하십니까. (주)은우스틸 홈페이지를 찾아주셔서 감사합니다.<span class="ex">예시</span></p>
+        <p>저희 은우스틸은 대구 철강 유통의 중심지인 유통단지에서 고객사의 요구에 맞춘 철강재를 공급하고 있습니다. 정직한 거래와 신속한 납기로 오래 함께하는 파트너가 되겠습니다.</p>
+        <p class="sign"><span>대표이사</span>박 찬 은</p>
+      </div>
+      <div class="values">
+        <div class="val"><div class="n">01</div><div><h4>정확한 규격 공급 <span class="ex">예시</span></h4><p>재질·두께·사이즈를 확인해 현장에 맞는 자재를 공급합니다.</p></div></div>
+        <div class="val"><div class="n">02</div><div><h4>신속한 납기 <span class="ex">예시</span></h4><p>재고 확인부터 출고까지 빠르게 대응합니다.</p></div></div>
+        <div class="val"><div class="n">03</div><div><h4>합리적인 단가 <span class="ex">예시</span></h4><p>안정적인 매입처를 바탕으로 경쟁력 있는 가격을 제시합니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="alt">
+  <div class="wrap">
+    <div class="sec-tag">PRODUCTS</div>
+    <h2 class="sec-title">취급품목 <span class="ex">예시 · 실제 품목으로 교체</span></h2>
+    <p class="sec-desc">일반적인 철강 유통사의 대표 품목으로 채운 가안입니다. 실제 취급 품목·재질·규격으로 바꿔 주세요.</p>
+    <div class="prod-grid">
+      <div class="prod"><div class="img" data-k="PLATE"></div><div class="body"><h4>철판 · 후판</h4><p>SS275 · SM355 등 일반구조용</p></div></div>
+      <div class="prod"><div class="img" data-k="COIL"></div><div class="body"><h4>열연 · 냉연강판</h4><p>코일 및 절단 판재</p></div></div>
+      <div class="prod"><div class="img" data-k="BEAM"></div><div class="body"><h4>형강류</h4><p>H빔 · ㄱ형강 · ㄷ형강 · C형강</p></div></div>
+      <div class="prod"><div class="img" data-k="PIPE"></div><div class="body"><h4>강관 · 각관</h4><p>구조용 강관 · 각파이프</p></div></div>
+      <div class="prod"><div class="img" data-k="BAR"></div><div class="body"><h4>환봉 · 각봉</h4><p>SS275 · S45C · SCM</p></div></div>
+      <div class="prod"><div class="img" data-k="GI"></div><div class="body"><h4>아연도강판</h4><p>GI · EGI · 갈바륨</p></div></div>
+      <div class="prod"><div class="img" data-k="SUS"></div><div class="body"><h4>스테인리스</h4><p>STS304 · STS430 판재</p></div></div>
+      <div class="prod"><div class="img" data-k="ETC"></div><div class="body"><h4>기타 철강재</h4><p>문의 시 수배 가능</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="wrap">
+    <div class="sec-tag">SERVICE</div>
+    <h2 class="sec-title">가공 · 공급 서비스 <span class="ex">예시</span></h2>
+    <p class="sec-desc">실제 보유 설비·서비스가 있으면 해당 항목만 남겨 주세요.</p>
+    <div class="svc alt" style="background:transparent">
+      <div style="background:#f6f7fa"><h4>규격 절단</h4><p>원하는 치수로 절단해 바로 쓸 수 있게 공급합니다.</p></div>
+      <div style="background:#f6f7fa"><h4>맞춤 수배</h4><p>소량·특수 규격도 확인 후 수배해 드립니다.</p></div>
+      <div style="background:#f6f7fa"><h4>현장 배송</h4><p>대구·경북 지역 현장까지 배송을 지원합니다.</p></div>
+    </div>
+    <div class="flow">
+      <div><b>문의</b><span>전화·메일</span></div>
+      <div><b>재고 확인</b><span>규격·수량</span></div>
+      <div><b>견적</b><span>단가·납기</span></div>
+      <div><b>발주</b><span>확정</span></div>
+      <div><b>가공·출고</b><span>절단·포장</span></div>
+      <div><b>납품</b><span>현장 도착</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="sec-tag">CONTACT</div>
+    <h2 class="sec-title">견적 · 재고 문의</h2>
+    <p class="sec-desc">품목·규격·수량을 적어 보내주시면 확인 후 연락드립니다.</p>
+    <div class="contact-grid">
+      <form onsubmit="return sendMail(event)">
+        <div class="row2">
+          <input id="f-co" placeholder="회사명" required>
+          <input id="f-nm" placeholder="담당자명" required>
+        </div>
+        <div class="row2">
+          <input id="f-tel" type="tel" placeholder="연락처" required>
+          <select id="f-type"><option>견적 문의</option><option>재고 확인</option><option>기타 문의</option></select>
+        </div>
+        <textarea id="f-msg" placeholder="예) 철판 SS275 / 9T × 1,219 × 2,438 / 10장 / 납기 희망일" required></textarea>
+        <label class="agree"><input type="checkbox" required> 개인정보 수집·이용에 동의합니다. (회신 목적)</label>
+        <button type="submit">문의 보내기</button>
+      </form>
+
+      <div class="info-card" id="location">
+        <h4>(주)은우스틸</h4>
+        <dl>
+          <dt>대표</dt><dd>대표이사 박찬은</dd>
+          <dt>주소</dt><dd>대구광역시 북구 유통단지로 25, 5동 317호</dd>
+          <dt>전화</dt><dd><a href="tel:053-383-6500">053-383-6500</a></dd>
+          <dt>팩스</dt><dd>053-383-6503</dd>
+          <dt>메일</dt><dd><a href="mailto:ewsteel27@naver.com">ewsteel27@naver.com</a></dd>
+        </dl>
+        <div class="map">
+          <div>지도 영역 (네이버/카카오 지도 삽입 위치)<br>
+            <a href="https://map.naver.com/p/search/대구광역시 북구 유통단지로 25" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo-mark"><span class="e">Eun</span><span class="w">Woo</span></span>
+    <div class="f-info">
+      <span>(주)은우스틸</span><span>대표이사 박찬은</span><span>사업자등록번호 000-00-00000 <span class="ex">입력 필요</span></span><br>
+      <span>대구광역시 북구 유통단지로 25, 5동 317호</span><span>TEL 053-383-6500</span><span>FAX 053-383-6503</span><span>E-mail ewsteel27@naver.com</span>
+    </div>
+    <div style="margin-top:14px">© EunWoo Steel Co., Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="tel:053-383-6500" class="fab" aria-label="전화하기">☎</a>
+
+<script>
+  function sendMail(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value};
+    var subject='['+g('f-type')+'] '+g('f-co')+' / '+g('f-nm');
+    var body='회사명: '+g('f-co')+'\n담당자: '+g('f-nm')+'\n연락처: '+g('f-tel')+'\n\n문의 내용:\n'+g('f-msg');
+    location.href='mailto:ewsteel27@naver.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    return false;
+  }
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
+</script>
+</body>
+</html>
